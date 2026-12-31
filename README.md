@@ -1,160 +1,105 @@
 # Expense Tracker
 
-A simple, beginner-friendly single-screen web application to record, filter, and review daily expenses using MongoDB, Express, React, and Node.js.
+A single-screen web app to record and review daily spending, built with MongoDB, Express, React and Node.js.
 
-## Problem Statement
+## Problem Solved
 
-Tracking everyday expenses in notes or spreadsheets makes it easy to lose entries and difficult to check how much you spent in a specific category or month. This app provides one clean page to add, edit, delete, filter, and total expenses stored in your local MongoDB database.
+Expenses kept in notes or spreadsheets are easy to lose and hard to total by category or month. This app keeps them on one page.
 
 ## Features
 
-- **Single-screen interface** — no extra pages or menus to navigate
-- **Add expense** — title, amount (₹), category, and date
-- **View expenses** — sorted newest first in a responsive table (collapses to stacked cards on mobile)
-- **Edit expense** — load any entry back into the form and save changes
-- **Delete expense** — inline `Confirm` / `Cancel` step to prevent accidental deletion
-- **Filter by category and month** — combine one or both filters, with a `Clear` button
-- **Totals** — shows the filtered total, all-time total, and count of visible entries
-- **Validation and error handling** — validates inputs on both frontend and backend and displays clear messages if MongoDB or the server cannot be reached
-- **Configuration & Git hygiene** — uses `.env`, `.env.example`, and `.gitignore`
+- Add, view, edit and delete expenses (title, amount in ₹, category, date)
+- Newest expenses first, with a confirm step before deleting
+- Filter by category and month
+- Filtered total, all-time total and entry count
+- Frontend and backend validation with clear error messages
 
 ## Workflow
 
-1. Open the app in your browser at `http://localhost:5173`.
-2. Enter **Title**, **Amount (₹)**, **Category**, and **Date**, then click **Add Expense**.
-3. Use the **Category** and **Month** controls to filter expenses and see updated totals.
-4. Click **Edit** on a row to load it into the form, update the values, and click **Save Changes** (or **Cancel**).
-5. Click **Delete**, then **Confirm** to remove an entry.
+1. Enter the title, amount, category and date, then click **Add Expense**.
+2. Filter by category or month to see totals.
+3. Use **Edit** then **Save Changes**, or **Delete** then **Confirm**.
 
 ## Technologies
 
-| Layer | Technology |
-|-------|------------|
-| Database | Local MongoDB (via Mongoose) |
-| Backend | Node.js, Express, CORS, `dotenv`, `nodemon` |
-| Frontend | React 18, Vite 6, plain CSS (`Inter` font) |
-| Tooling | Git, VS Code, CodeZero (`frigga.code0`) |
+- MongoDB with Mongoose
+- Node.js, Express, CORS, dotenv, nodemon
+- React 18, Vite 6, CSS
 
 ## Architecture
 
-React + Vite Frontend (http://localhost:5173)
-   │  fetch("/api/expenses")  ──►  Vite dev proxy (client/vite.config.js)
-   ▼
-Express + Node Backend (http://localhost:5000)
-   │  Mongoose ODM (server/models/Expense.js)
-   ▼
-Local MongoDB (mongodb://127.0.0.1:27017/expense_tracker)
+```text
+React + Vite (localhost:5173)
+   |  /api through the Vite proxy
+Express API (localhost:5000)
+   |  Mongoose
+MongoDB (expense_tracker database)
+```
 
-### Folder Structure
-expensetracker/
-├── name.txt                   # Existing starter file (kept untouched)
-├── .gitignore                 # Ignores node_modules, .env, and build output
-├── README.md
-├── screenshots/
-│   └── expenses-table.png     # Preview of the single-screen app
-├── server/
-│   ├── .env                   # MONGO_URI, PORT, CLIENT_URL (ignored by Git)
-│   ├── .env.example           # Safe template for .env
-│   ├── package.json
-│   ├── server.js              # Express setup, CORS, DB connection, error handler
-│   ├── models/Expense.js      # Mongoose schema & category list
-│   └── routes/expenses.js     # GET, POST, PUT, DELETE + validation + totals
-└── client/
-    ├── .env                   # VITE_API_URL=/api (ignored by Git)
-    ├── .env.example           # Safe template for .env
-    ├── package.json
-    ├── vite.config.js         # Proxies /api to http://127.0.0.1:5000
-    ├── index.html
-    └── src/
-        ├── main.jsx
-        ├── index.css          # Single stylesheet for desktop and mobile
-        └── App.jsx            # Single-screen UI
+```text
+server/server.js            Setup, database connection, error handling
+server/models/Expense.js    Schema
+server/routes/expenses.js   CRUD, validation, filters, totals
+client/src/App.jsx          The single screen
+client/vite.config.js       API proxy
+```
 
 ## Setup (Windows)
 
-### Prerequisites
+Install Node.js and MongoDB Community Server. Then copy `.env.example` to `.env` in both `server` and `client`.
 
-1. **Node.js** (LTS version, e.g., 20 or 22) — check with `node -v`
-2. **MongoDB Community Server** installed locally and running on port `27017`
-   - To check or start MongoDB: press `Win + R` → type `services.msc` → find **MongoDB Server (MongoDB)** → make sure its status is **Running**.
-   - *(Alternatively, open the **PC's Command Prompt as Administrator** and run `net start MongoDB`.)*
+## Run
 
-### Environment Variables
+Terminal 1:
 
-If `.env` files are missing (for example, after cloning from GitHub), copy the templates:
-
-- **`server/.env`** (from `server/.env.example`):
-  env
-  MONGO_URI=mongodb://127.0.0.1:27017/expense_tracker
-  PORT=5000
-  CLIENT_URL=http://localhost:5173
-- **`client/.env`** (from `client/.env.example`):
-  env
-  VITE_API_URL=/api
-  
-
-`.env` files are listed in `.gitignore` so local configuration and secrets are never pushed to GitHub.
-
-## Run Steps (Windows)
-
-Open **two** terminals inside **VS Code's terminal** (`Terminal → New Terminal` or `` Ctrl + ` ``).
-
-**Terminal 1 (VS Code's terminal) — Start the backend:**
-```powershell
-cd expensetracker\server
+```bash
+cd server
 npm install
 npm run dev
 ```
-Expected output:
-```text
-Connected to MongoDB: mongodb://127.0.0.1:27017/expense_tracker
-Server running at http://localhost:5000
-```
-Quick check in your browser: open `http://localhost:5000/api/health` → should show:
-```json
-{"status":"ok","database":"connected"}
-```
 
-**Terminal 2 (VS Code's terminal) — Start the frontend:**
-```powershell
-cd expensetracker\client
+Terminal 2:
+
+```bash
+cd client
 npm install
 npm run dev
 ```
-Open `http://localhost:5173` in your browser.
+
+Open http://localhost:5173
+
+## Screenshot
+
+<img alt="Expense Tracker screen" src="https://github.com/user-attachments/assets/fa93431c-c9ee-45a2-858f-dd8e32e9ccc6" />
 
 ## Testing
 
-### Verified
-- **Input & schema validation:** Valid/invalid titles, amounts (`0`, negative, `0.004`, rounding `12.345` → `12.35`), categories, `YYYY-MM-DD` dates (rejects invalid dates like `2026-02-31`), and `YYYY-MM` month filters (rejects `2026-13`).
-- **Server error handling (without DB):** `/api/health` and `/api/expenses` return `503` when disconnected, unknown routes return `404`, malformed JSON returns `400`, disallowed CORS origins return `403`, and `node server.js` exits cleanly with a helpful error if MongoDB is unreachable.
-- **Client build & UI:** `vite build` succeeds cleanly; initial layout, inline validation errors, category pills, and responsive desktop/mobile views were checked in a browser.
-- **Proxy CRUD flow:** `GET` (all, filtered by category, filtered by month), invalid `POST` (`400`), valid `POST`, `PUT`, `DELETE`, and totals recalculation passed through the Vite `/api` proxy using a temporary mock API during initial development.
-
-### Local Verification Checklist (on your Windows PC with MongoDB)
-- [ ] Start local MongoDB and confirm `http://localhost:5000/api/health` returns `"database":"connected"`
-- [ ] Add, edit, and delete an expense and refresh the browser to confirm it persists in MongoDB
-- [ ] Filter by Category, by Month, and by both together, then click `Clear`
-- [ ] Verify invalid form submissions show inline error messages
+- On my Windows PC with local MongoDB: added an expense, filtered by month and confirmed it remained after refresh.
+- In Antigravity (without MongoDB): validation, error responses, client build, and add/edit/delete flows against a mock API.
 
 ## Known Limitations
 
-- **Single user only:** no login, accounts, or authentication.
-- **No extra features by design:** no charts, budgets, recurring expenses, or CSV export.
-- **Fixed currency:** formatted as INR (`₹`) using `en-IN`.
-- **Development proxy:** `client/vite.config.js` proxies `/api` to `http://127.0.0.1:5000` during `npm run dev`. If `client/dist/` is served separately, set `VITE_API_URL` to your backend URL.
-- **Mongoose 8 driver notice:** `npm audit` flags advisories in the transitive `mongodb` driver under `mongoose@8.x` affecting SRV/OIDC/timeout features not used by local `127.0.0.1` connections.
+- Single user, no login
+- Currency is fixed to INR
+- An amount of 0.005 is rounded up to 0.01 and accepted
+- Future dates are allowed
+- The Code0 security review did not complete
 
 ## AI Tools Used
 
-- **Google Antigravity** — used for initial project scaffolding, backend/frontend code, CSS styling, build/validation checks, and documentation structure.
-- **CodeZero / Code0 VS Code Extension (`frigga.code0`)** — used inside VS Code (with OpenRouter free model) to understand, review, and verify parts of the project.
+**Google Antigravity** was used to build and test the initial version. **Code0 (CodeZero)** was used for the activities below.
 
-### Code0 (CodeZero) Activity Log
+### 1. Tracing the Add Expense flow
+- **How it helped:** Traced the request from `App.jsx` through the API route and model to MongoDB.
+- **What I verified:** The files and functions involved.
+- **Outcome:** Understood the full flow.
 
-| # | Activity | How Code0 Helped | What I Independently Verified | Final Outcome |
-|---|----------|------------------|-------------------------------|---------------|
-| 1 | **Application understanding** (`CodeZero: Chat`) | Traced the full "Add Expense" flow across `client/src/App.jsx` (`handleSubmit` line 170, `validateForm` line 175, `POST /api/expenses` line 185, button lines 401–403), `server/routes/expenses.js` (`router.post` line 116, `validateExpenseBody` lines 118–124, `Expense.create(data)` line 126), `server/models/Expense.js` (lines 23–59), and `server/server.js` (line 86). | Checked every cited file and line number in VS Code; confirmed they matched the real code, and noted two extra links Code0 skipped: `client/vite.config.js` proxies `/api` to `http://127.0.0.1:5000`, and `App.jsx` calls `await loadExpenses()` (line 204) to refresh the list and totals after saving. | Verified the complete frontend-to-MongoDB request path without editing any files. |
-| 2 | **API, validation & security review** (`Bug Hunter` & `Security Reviewer`) | *[Paste what Code0 reported for `routes/expenses.js`, `server.js`, and `.gitignore`]* | *[Write what you personally checked, e.g., tested invalid inputs and confirmed `git status` ignores `.env`]* | *[Write the final result, e.g., no issues found / fixed X]* |
-| 3 | **Database integration & month filter check** (`CodeZero: Chat`) | *[Paste what Code0 explained about `MONGO_URI`, `date` storage, and month filtering edge cases]* | *[Write what you checked on your PC with local MongoDB, e.g., `/api/health` and Month filter]* | *[Write the final result]* |
-````
+### 2. Bug and validation review
+- **How it helped:** Bug Hunter reported rounding, date and update-validation issues. The Security Reviewer was blocked and returned no findings.
+- **What I verified:** Compared the date and amount findings with the code. The date finding was incorrect, as invalid calendar dates are rejected. The rounding behaviour is real.
+- **Outcome:** Recorded the rounding issue as a known limitation. No code changes.
+
+### 3. Database and month filtering
+- **How it helped:** Explained the MongoDB connection, string date storage and month filtering.
+- **What I verified:** Month filtering and saved data after refresh in the running app.
+- **Outcome:** Understood how dates are stored and filtered.
