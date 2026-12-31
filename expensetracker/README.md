@@ -120,7 +120,7 @@ Open `http://localhost:5173` in your browser.
 
 ## Screenshot
 
-<img width="1920" height="1080" alt="Screenshot (231)" src="https://github.com/user-attachments/assets/13296581-557a-4176-83ab-5168a044eb20" />
+<img width="1900" height="1070" alt="Screenshot (229)" src="https://github.com/user-attachments/assets/fa93431c-c9ee-45a2-858f-dd8e32e9ccc6" />
 
 
 ## Testing
