@@ -123,14 +123,6 @@ npm run dev
 ```
 Open `http://localhost:5173` in your browser.
 
-*(Note: if your terminal already starts inside the `expensetracker` folder, just run `cd server` and `cd client`.)*
-
-## Screenshots
-
-![Expense Tracker single-screen table view](screenshots/expenses-table.png)
-
-*(Add any extra screenshots of your running local MongoDB app or CodeZero session in the `screenshots/` folder and link them here if desired.)*
-
 ## Testing
 
 ### Verified
