@@ -78,8 +78,7 @@ expensetracker/
 
 1. **Node.js** (LTS version, e.g. 20 or 22) — check with `node -v`
 2. **MongoDB Community Server** installed locally and running on port `27017`
-   - To check or start the MongoDB service on Windows, open **Services** (`Win + R` → `services.msc`), find **MongoDB Server (MongoDB)**, and make sure its status is **Running** (or run `net start MongoDB` in an Administrator Command Prompt).
-
+3. 
 ### Check `.env` Files
 
 Both `.env` files are already included in this zip for local Windows use:
@@ -93,9 +92,6 @@ Both `.env` files are already included in this zip for local Windows use:
 - **`client/.env`**
   ```env
   VITE_API_URL=/api
-  ```
-
-*(Note: `.env` is listed in `.gitignore` so secrets are never pushed to GitHub. Use `.env.example` as a template if you clone the repo later.)*
 
 ## Run Steps (Windows)
 
@@ -124,9 +120,8 @@ Open `http://localhost:5173` in your browser.
 
 ## Screenshot
 
-![Expense Tracker single-screen table view](screenshots/expenses-table.png)
+<img width="1920" height="1080" alt="Screenshot (231)" src="https://github.com/user-attachments/assets/13296581-557a-4176-83ab-5168a044eb20" />
 
-*(Captured using temporary sample data through a mock API during UI testing because MongoDB was unavailable in the build environment.)*
 
 ## Testing
 
