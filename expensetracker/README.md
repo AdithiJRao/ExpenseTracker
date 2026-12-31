@@ -146,4 +146,4 @@ Open `http://localhost:5173` in your browser.
 
 ## AI Tools Used
 
-- Built with **Google Antigravity** to scaffold, write, review, and test the backend, frontend, styles, and documentation.
+- I used Google Antigravity and the Code0 VS Code extension to review and understand it.
